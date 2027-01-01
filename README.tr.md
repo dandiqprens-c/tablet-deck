@@ -44,6 +44,10 @@ Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sa
 |---|---|
 | ![Düğmeler](tr/gorseller/dugmeler.png) | ![Gönder](tr/gorseller/gonder.png) |
 
+| Ekran | Bağlantı uyarısı |
+|---|---|
+| ![Ekran](tr/gorseller/ekran.png) | ![Bağlantı uyarısı](tr/gorseller/baglanti.png) |
+
 ## Gereksinimler
 
 - Windows bilgisayar ve Python 3

@@ -44,6 +44,10 @@ Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/is
 |---|---|
 | ![Buttons](screenshots/buttons.png) | ![Files](screenshots/files.png) |
 
+| Screens | Disconnected warning |
+|---|---|
+| ![Screens](screenshots/screen.png) | ![Disconnected warning](screenshots/disconnected.png) |
+
 ## Requirements
 
 - A Windows PC with Python 3
