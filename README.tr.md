@@ -10,7 +10,19 @@ Eski ya da boşta duran tabletini bilgisayarın için dokunmatik bir kumanda pan
 
 **[TabletDeck-TR.exe dosyasını indir](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-TR.exe)** ve çift tıkla. Python gerekmez.
 
-Uygulama imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı gösterebilir. Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sayfasına yaz; PIN, QR kod veya IP adresi görünen ekran görüntüsü paylaşma.
+Uygulama imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı gösterebilir. Dosyaya güveniyorsan **Ek bilgi**, ardından **Yine de çalıştır** de.
+
+İndirdiğin dosyanın orijinal olduğunu kontrol etmek için indirme klasöründe PowerShell'de şunu çalıştır ve sonucu karşılaştır:
+
+```
+Get-FileHash .\TabletDeck-TR.exe -Algorithm SHA256
+```
+
+v1.0.0 için SHA-256: `dbdf54412e7c0a0d95577682c9bde6faf6365cf41539007b863a9ad194feeff2`
+
+İmzasız `.exe` çalıştırmak istemiyorsan kodu inceleyip [kaynak koddan çalıştırabilirsin](#kurulum).
+
+Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sayfasına yaz; PIN, QR kod veya IP adresi görünen ekran görüntüsü paylaşma.
 
 ## Neler yapıyor?
 

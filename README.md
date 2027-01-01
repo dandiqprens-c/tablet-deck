@@ -10,7 +10,19 @@ Turn a spare tablet into a touch control panel for your Windows PC. A small app 
 
 **[Download TabletDeck-EN.exe](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-EN.exe)** and double-click it. No Python needed.
 
-The app is not code-signed, so Windows may show a "Windows protected your PC" warning. Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/issues), and do not share screenshots that show your PIN, QR code or IP address.
+The app is not code-signed, so Windows may show a "Windows protected your PC" warning. If you trust the file, click **More info**, then **Run anyway**.
+
+To check that your download is the original, run this in PowerShell from the download folder and compare the result:
+
+```
+Get-FileHash .\TabletDeck-EN.exe -Algorithm SHA256
+```
+
+SHA-256 for v1.0.0: `a2ab78c6b4306a9cfafff8b2448a20aa7af2419153f1a537a1fc7ccdc8c0377f`
+
+Prefer not to run an unsigned `.exe`? Read the code and [run it from source](#getting-started).
+
+Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/issues), and do not share screenshots that show your PIN, QR code or IP address.
 
 ## Features
 
