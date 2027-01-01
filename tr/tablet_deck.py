@@ -3,7 +3,7 @@ Kurulum:  pip install pyautogui
 Çalıştır: python tablet_deck.py
 """
 from types import SimpleNamespace
-import base64, json, os, re, secrets, shutil, socket, subprocess, sys, threading, time, urllib.request, webbrowser
+import base64, functools, json, os, re, secrets, shutil, socket, subprocess, sys, threading, time, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, quote
 import pyautogui
@@ -72,7 +72,7 @@ header{display:flex;align-items:center;gap:16px;color:var(--dim);height:28px;fle
 nav,#quick,main,aside{min-height:0;overflow-y:auto}
 nav,#quick,.card{background:var(--panel);border-radius:24px}
 nav{width:80px;flex:none;display:flex;flex-direction:column;gap:6px;padding:8px}
-nav button{flex:1;min-height:56px;max-height:80px;background:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600}
+nav button{flex:1;min-height:48px;max-height:80px;background:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600}
 nav button.on{background:#2a2e37;color:#fff}
 #quick{width:216px;flex:none;display:flex;flex-direction:column;gap:8px;padding:10px}
 #quick button{flex:1;min-height:58px;display:flex;align-items:center;gap:12px;padding:0 12px;text-align:left;font-weight:600}
@@ -130,6 +130,11 @@ aside .card{flex:none}
 #extra .wide{padding:18px;font-weight:700;background:var(--panel)}
 #extra.omen{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 #extra.omen .wide{min-height:130px;font-size:17px}
+#extra.screens{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#extra.screens h2{grid-column:1/-1}
+.screenrow span{font-size:13px;color:var(--dim)}
+#extra.screens .wide{min-height:90px}
+#extra.screens .wide.on{background:#f2f3f5;color:#14161b}
 #extra .row{text-align:left;padding:15px;background:var(--panel)}
 #extra.system{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}
 .head{display:flex;justify-content:space-between;gap:8px;font-size:12px}
@@ -281,8 +286,8 @@ edit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
 mouse:"M12 3a6 6 0 016 6v6a6 6 0 01-12 0V9a6 6 0 016-6zM12 3v7M6 10h12"};
 const svg=name=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS[name]+'"/></svg>';
 document.querySelectorAll("[data-icon]").forEach(e=>e.innerHTML=svg(e.dataset.icon));
-const HOME="\u0001home",BTN="\u0001btn",STEAM="\u0001steam",OMEN="\u0001omen",OPEN="\u0001open",SYS="\u0001sys",SEND="\u0001send",MOUSE="\u0001mouse";
-const NAV=[[HOME,"home","Ana"],[BTN,"grid","Düğmeler"],[MOUSE,"mouse","Fare"],[STEAM,"pad","Steam"],[SYS,"chart","Sistem"],[OMEN,"bolt","OMEN"],[OPEN,"win","Açık"],[SEND,"up","Gönder"]];
+const HOME="\u0001home",BTN="\u0001btn",STEAM="\u0001steam",OMEN="\u0001omen",OPEN="\u0001open",SYS="\u0001sys",SEND="\u0001send",MOUSE="\u0001mouse",SCREEN="\u0001screen";
+const NAV=[[HOME,"home","Ana"],[BTN,"grid","Düğmeler"],[MOUSE,"mouse","Fare"],[STEAM,"pad","Steam"],[SYS,"chart","Sistem"],[OMEN,"bolt","OMEN"],[OPEN,"win","Açık"],[SCREEN,"screen","Ekran"],[SEND,"up","Gönder"]];
 let shown="",running=0,before=null,flags={};
 const QUICK=["boss","later","dark","screenoff","shot","boost","fan"];
 let hidden=new Set((store("hidden")||"").split(",").filter(Boolean));
@@ -361,6 +366,7 @@ function draw(){
   if(page==OMEN)return omen();
   if(page==OPEN)return opened();
   if(page==SYS)return system();
+  if(page==SCREEN)return screens();
   const names=pageNames();if(!names.includes(sub))sub=names[0];
   $("tabs").replaceChildren(...names.map(n=>{
     const e=make("button",n,n==sub?"on":"");e.onclick=()=>{sub=n;draw();state()};return e}));
@@ -374,6 +380,25 @@ function omen(){
     e.onclick=()=>{buzz();e.disabled=true;fail("Uygulanıyor…");
       api("/omen?mode="+mode,true).then(()=>fail("Tamam: "+label)).catch(fail).finally(()=>e.disabled=false)};
     return e}))
+}
+function screens(){
+  api("/displays").then(x=>{
+    if(page!=SCREEN)return;
+    const box=$("extra");box.className="screens";
+    const modes=[["internal","Sadece bilgisayar ekranı"],["clone","Yinele"],["extend","Uzat"],["external","Sadece ikinci ekran"]];
+    const buttons=modes.map(([mode,label])=>{
+      const e=make("button",label,"wide"+(x.mode==mode?" on":""));
+      e.onclick=()=>{buzz();
+        if((mode=="internal"||mode=="external")&&!confirm(label+": bilgisayarın ekranları değiştirilsin mi?"))return;
+        fail("Değiştiriliyor…");
+        api("/display?mode="+mode,true).then(()=>{fail("");setTimeout(screens,2500)}).catch(fail)};
+      return e});
+    const list=x.screens.map(m=>{
+      const e=make("div",null,"card screenrow");
+      e.append(make("b",m.name||(m.internal?"Bilgisayar ekranı":"Harici ekran")),make("span",m.kind+" · "+(m.active?"açık":"kapalı")));
+      return e});
+    box.replaceChildren(make("h2","Bağlı ekranlar"),...list,make("h2","Yansıtma modu"),...buttons)
+  }).catch(fail)
 }
 function opened(){
   Promise.all([api("/windows"),api("/tray").catch(()=>[])]).then(([all,tray])=>{
@@ -879,6 +904,85 @@ def start_game(appid):
 OMEN_MODES = {"max": ("Performance", True), "perfauto": ("Performance", False),
               "default": ("Default", False)}  # (mod, fan MAX mı)
 omen_lock = threading.Lock()
+
+TOPOLOGY = {"internal": 1, "clone": 2, "extend": 4, "external": 8}
+PANELS = (6, 11, 13, 0x80000000)  # connector types of a built-in screen
+CONNECTORS = {0: "VGA", 4: "DVI", 5: "HDMI", 10: "DisplayPort"}
+
+@functools.lru_cache(maxsize=None)
+def display_types():
+    # bir kez oluşturulur: ctypes yalnızca aynı sınıfın değerlerini kabul eder
+    from ctypes import Structure, c_uint16, c_uint32, c_uint64
+
+    class LUID(Structure):
+        _fields_ = [("low", c_uint32), ("high", c_uint32)]
+
+    class Source(Structure):
+        _fields_ = [("adapter", LUID), ("id", c_uint32), ("mode", c_uint32), ("status", c_uint32)]
+
+    class Target(Structure):
+        _fields_ = [("adapter", LUID), ("id", c_uint32), ("mode", c_uint32), ("tech", c_uint32),
+                    ("rotation", c_uint32), ("scaling", c_uint32), ("rate", c_uint32 * 2),
+                    ("order", c_uint32), ("available", c_uint32), ("status", c_uint32)]
+
+    class Path(Structure):
+        _fields_ = [("source", Source), ("target", Target), ("flags", c_uint32)]
+
+    class Mode(Structure):
+        _fields_ = [("type", c_uint32), ("id", c_uint32), ("adapter", LUID), ("data", c_uint64 * 6)]
+
+    class Name(Structure):
+        _fields_ = [("type", c_uint32), ("size", c_uint32), ("adapter", LUID), ("id", c_uint32),
+                    ("flags", c_uint32), ("tech", c_uint32), ("maker", c_uint16), ("product", c_uint16),
+                    ("connector", c_uint32), ("name", c_uint16 * 64), ("path", c_uint16 * 128)]
+
+    return Path, Mode, Name
+
+def query_displays(flags):
+    import ctypes
+    Path, Mode, _ = display_types()
+    user32 = ctypes.windll.user32
+    paths, modes, topology = ctypes.c_uint32(), ctypes.c_uint32(), ctypes.c_uint32()
+    if user32.GetDisplayConfigBufferSizes(flags, ctypes.byref(paths), ctypes.byref(modes)):
+        raise RuntimeError("Windows did not report the screens")
+    path_list, mode_list = (Path * paths.value)(), (Mode * modes.value)()
+    # the current mode (topology) is only returned for the database query (flag 4)
+    if user32.QueryDisplayConfig(flags, ctypes.byref(paths), path_list, ctypes.byref(modes), mode_list,
+                                 ctypes.byref(topology) if flags == 4 else None):
+        raise RuntimeError("Windows did not report the screens")
+    return path_list[:paths.value], topology.value
+
+def displays():
+    import ctypes
+    _, _, Name = display_types()
+    found = {}
+    for p in query_displays(1)[0]:  # every possible path
+        t = p.target
+        if not t.available:
+            continue
+        key = (t.adapter.low, t.adapter.high, t.id)
+        if key not in found:
+            info = Name(type=2, size=ctypes.sizeof(Name), adapter=t.adapter, id=t.id)
+            name_ = ""
+            if not ctypes.windll.user32.DisplayConfigGetDeviceInfo(ctypes.byref(info)):
+                name_ = bytes(info.name).decode("utf-16-le").split("\0")[0]
+            found[key] = {"name": name_, "internal": t.tech in PANELS,
+                          "kind": CONNECTORS.get(t.tech, "Dahili" if t.tech in PANELS else "Diğer"),
+                          "active": False}
+        if p.flags & 1:
+            found[key]["active"] = True
+    try:
+        current = query_displays(4)[1]
+    except RuntimeError:
+        current = 0
+    mode = next((n for n, v in TOPOLOGY.items() if v == current), "")
+    return {"mode": mode, "screens": list(found.values())}
+
+def set_display(mode):
+    # the same four choices as Windows' Win+P menu
+    import ctypes
+    if ctypes.windll.user32.SetDisplayConfig(0, None, 0, None, 0x80 | TOPOLOGY[mode]):
+        raise RuntimeError("Windows bu moda geçemedi. İkinci ekran bağlı mı?")
 
 def omen(mode):
     tile, fan_max = OMEN_MODES[mode]
@@ -1562,7 +1666,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, "{}")
         if self.path == "/":
             return self.send(200, PAGE, "text/html")
-        routes = {"/buttons": load, "/apps": apps, "/windows": open_windows, "/system": system_info, "/outputs": outputs, "/games": games, "/weather": weather, "/tray": tray_apps,
+        routes = {"/buttons": load, "/apps": apps, "/windows": open_windows, "/system": system_info, "/outputs": outputs, "/displays": displays, "/games": games, "/weather": weather, "/tray": tray_apps,
                   "/outbox": outbox, "/clipboard": clipboard, "/gear": gear,
                   "/state": lambda: {**state(), **stats(), "game": running_game(), **flags()}}
         if self.path.startswith("/dl/"):
@@ -1607,6 +1711,8 @@ class Handler(BaseHTTPRequestHandler):
                 endpoint().SetMasterVolumeLevelScalar(level / 100, None)
             elif url.path == "/action":
                 action(q["name"][0])
+            elif url.path == "/display":
+                set_display(q["mode"][0])
             elif url.path == "/omen":
                 omen(q["mode"][0])
             elif url.path == "/closewin":
