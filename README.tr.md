@@ -18,7 +18,7 @@ Uygulama imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı
 Get-FileHash .\TabletDeck-TR.exe -Algorithm SHA256
 ```
 
-v1.2.0 için SHA-256: `8acdb91b0cf65a0f3132355432cc7acc4fc3a1cd27a7392d13d3d364c98082b4`
+v1.2.1 için SHA-256: `0774c70a1529aa7675810111c6b649de25a5ba6cd0a20b85b5927497b7a4255b`
 
 İmzasız `.exe` çalıştırmak istemiyorsan kodu inceleyip [kaynak koddan çalıştırabilirsin](#kurulum).
 
