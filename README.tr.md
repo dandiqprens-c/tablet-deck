@@ -68,6 +68,8 @@ Uygulamanın gösterdiği QR kodu tabletle okut ya da adresi tarayıcıya yaz. W
 
 ## İsteğe bağlı özellikler
 
+- **İşlemci sıcaklığı:** [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) açıkken ve web sunucusu çalışırken görünür (Options → Remote Web Server → Run, port 8085). Sıcaklık gelmiyorsa yönetici olarak çalıştır. Kurmazsan diğer her şey çalışmaya devam eder.
+- **Ekran kartı kullanımı ve sıcaklığı:** yalnızca NVIDIA kartlarda görünür.
 - **Logitech G HUB pil durumu:** G HUB açıkken çalışır; kapalıysa ya da yüklü değilse bu alan gizlenir. Başka marka cihazların pili gösterilmez.
 - **HP OMEN modları:** yalnızca OMEN Gaming Hub kurulu bilgisayarlarda çalışır. Diğer bilgisayarlarda OMEN menüsü ve "Fan MAX" düğmesi görünür ama işe yaramaz.
 - **Alternatif:** ASUS Armoury Crate, Lenovo Vantage veya MSI Center gibi uygulamaları açmak için **Program aç** türünde bir düğme ekleyebilirsin. Bu yalnızca uygulamayı açar, modu kendisi değiştirmez.

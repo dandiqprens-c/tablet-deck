@@ -67,6 +67,8 @@ The root folder holds the English app. A Turkish edition is in [`tr/`](tr).
 
 ## Optional features
 
+- **CPU temperature:** shown while [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) is running with its web server on (Options → Remote Web Server → Run, port 8085). If no temperature appears, run it as administrator. Without it, everything else still works.
+- **Graphics card usage and temperature:** NVIDIA cards only.
 - **Logitech G HUB battery levels:** works while G HUB is running; the area is hidden if G HUB is closed or not installed. Battery levels of other brands are not shown.
 - **HP OMEN modes:** works only with OMEN Gaming Hub. On other PCs the OMEN menu and the "Fan MAX" button are visible but do nothing useful.
 - **Alternative:** add an **Open program** button to launch apps such as ASUS Armoury Crate, Lenovo Vantage or MSI Center. It only opens the app and does not change modes.
