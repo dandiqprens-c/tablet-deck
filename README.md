@@ -67,10 +67,12 @@ The root folder holds the English app. A Turkish edition is in [`tr/`](tr).
 
 ## Optional features
 
+- **Show or hide menu items (from v1.1.0):** tap **Edit** in the left menu and untick what you do not need, such as OMEN, Steam or Fan MAX. The choice is remembered in the tablet's browser.
+- **Free RAM:** needs [Microsoft PC Manager](https://pcmanager.microsoft.com/) (free) on the PC. The button opens PC Manager and presses its **Boost** button; Tablet Deck does not clean memory itself. Without PC Manager, hide the button with **Edit**.
 - **CPU temperature:** shown while [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) is running with its web server on (Options → Remote Web Server → Run, port 8085). If no temperature appears, run it as administrator. Without it, everything else still works.
 - **Graphics card usage and temperature:** NVIDIA cards only.
 - **Logitech G HUB battery levels:** works while G HUB is running; the area is hidden if G HUB is closed or not installed. Battery levels of other brands are not shown.
-- **HP OMEN modes:** works only with OMEN Gaming Hub. On other PCs the OMEN menu and the "Fan MAX" button are visible but do nothing useful.
+- **HP OMEN modes:** works only with OMEN Gaming Hub. On other PCs the OMEN menu and the "Fan MAX" button do nothing useful; you can hide them with **Edit**.
 - **Alternative:** add an **Open program** button to launch apps such as ASUS Armoury Crate, Lenovo Vantage or MSI Center. It only opens the app and does not change modes.
 
 ## Security

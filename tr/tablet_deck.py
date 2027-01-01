@@ -172,6 +172,13 @@ a.link{min-height:52px;border-radius:18px;background:var(--card);color:var(--tex
 #gear u{display:block;height:4px;border-radius:2px;background:#353a45;margin-top:4px;overflow:hidden}
 #gear i{display:block;height:4px;background:var(--on)}
 #gear div.low{background:#5c1a1e}#gear div.low i{background:#ff5a60}#gear div.low p span:last-child{color:#ff8a8f}
+#quick:empty{display:none}
+#edit{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
+#edit .card{width:min(560px,100%);max-height:100%;overflow-y:auto;gap:10px}#edit strong{font-size:18px}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.choices button{min-height:46px;font-weight:600;color:var(--dim);background:none;border:2px solid #2a2e37}
+.choices button.on{background:#2a2e37;color:#fff}.choices button.on::before{content:"✓ "}
+#edit button.ok{min-height:52px;background:#f2f3f5;color:#14161b;font-weight:700}#edit .card>button{min-height:46px;flex:none}
 .hide{display:none!important}
 @media(max-width:1100px){#quick{width:74px;padding:8px}#quick button{justify-content:center;padding:0}#quick span{display:none}
 aside{width:250px}#dial{width:180px;height:180px}}
@@ -270,20 +277,24 @@ moon:"M20 14A8 8 0 1110 4a6 6 0 0010 10z",screen:"M3 5h18v12H3zM8 21h8",cut:"M4 
 rocket:"M12 3c4 2 5 7 3 12H9C7 10 8 5 12 3zM9 15l-3 4M15 15l3 4",
 fan:"M12 12c0-8 7-8 6-3-1 2-3 3-6 3zM12 12c7 4 3 10 0 6-1-2-1-4 0-6zM12 12c-7 4-10-2-5-3 2 0 4 1 5 3z",
 mic:"M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3",prev:"M19 5l-9 7 9 7zM6 5v14",play:"M8 5l11 7-11 7z",next:"M5 5l9 7-9 7zM18 5v14",up:"M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
+edit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
 mouse:"M12 3a6 6 0 016 6v6a6 6 0 01-12 0V9a6 6 0 016-6zM12 3v7M6 10h12"};
 const svg=name=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS[name]+'"/></svg>';
 document.querySelectorAll("[data-icon]").forEach(e=>e.innerHTML=svg(e.dataset.icon));
 const HOME="\u0001home",BTN="\u0001btn",STEAM="\u0001steam",OMEN="\u0001omen",OPEN="\u0001open",SYS="\u0001sys",SEND="\u0001send",MOUSE="\u0001mouse";
 const NAV=[[HOME,"home","Ana"],[BTN,"grid","Düğmeler"],[MOUSE,"mouse","Fare"],[STEAM,"pad","Steam"],[SYS,"chart","Sistem"],[OMEN,"bolt","OMEN"],[OPEN,"win","Açık"],[SEND,"up","Gönder"]];
 let shown="",running=0,before=null,flags={};
+const QUICK=["boss","later","dark","screenoff","shot","boost","fan"];
+let hidden=new Set((store("hidden")||"").split(",").filter(Boolean));
 const pageNames=()=>[...new Set(list.map(b=>b.page||"Genel"))];
 function navigate(id){page=id;fail("");draw();state()}
 function menu(){
-  const items=NAV.map(([id,icon,label])=>{
+  const items=NAV.filter(([id])=>!hidden.has(id.slice(1))).map(([id,icon,label])=>{
     const e=make("button","",id==page?"on":"");e.innerHTML=svg(icon);e.append(label);e.title=label;e.onclick=()=>navigate(id);return e});
   const f=make("button");f.innerHTML=svg("full");f.append("Tam ekran");
   f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-  $("nav").replaceChildren(...items,f)
+  const ed=make("button");ed.innerHTML=svg("edit");ed.append("Düzenle");ed.title=ed.textContent;ed.onclick=editMenu;
+  $("nav").replaceChildren(...items,ed,f)
 }
 function quick(){
   const items=[[flags.boss?"Geri getir":"Patron geldi","eye","#ff7a70",()=>send("/action?name=boss"),flags.boss],
@@ -295,11 +306,32 @@ function quick(){
     ["Ekran görüntüsü","cut","#5fd9c4",()=>send("/action?name=shot").then(ok=>ok&&fail("Resimler klasörüne kaydedildi."))],
     ["RAM temizle","rocket","#e6e8ec",()=>{fail("Temizleniyor…");send("/action?name=boost")}],
     ["Fan MAX","fan","#ff8fb8",()=>{fail("Uygulanıyor…");send("/omen?mode=max")}]];
-  const key=JSON.stringify([flags.boss,flags.later,flags.dark,flags.left]);
+  const key=JSON.stringify([flags.boss,flags.later,flags.dark,flags.left,[...hidden]]);
   if($("quick").dataset.key==key)return;$("quick").dataset.key=key;
-  $("quick").replaceChildren(...items.map(([label,icon,color,run,on])=>{
+  $("quick").replaceChildren(...items.filter((x,i)=>!hidden.has(QUICK[i])).map(([label,icon,color,run,on])=>{
     const e=make("button","",on?"on":""),b=make("b");b.style.background=color;b.innerHTML=svg(icon);
     e.title=label;e.append(b,make("span",label));e.onclick=()=>{buzz();run()};return e}))
+}
+function editMenu(){
+  const veil=make("div");veil.id="edit";
+  const card=make("section",null,"card");
+  const apply=()=>{store("hidden",[...hidden].join(","));menu();quick()};
+  const group=(title,entries)=>{
+    const box=make("div",null,"choices");
+    box.append(...entries.map(([key,label])=>{
+      const e=make("button",label,hidden.has(key)?"":"on");
+      e.onclick=()=>{hidden.has(key)?hidden.delete(key):hidden.add(key);e.className=hidden.has(key)?"":"on";
+        if(page.slice(1)==key)navigate(HOME);apply()};
+      return e}));
+    return [make("h2",title),box]};
+  const all=make("button","Hepsini göster");
+  all.onclick=()=>{hidden.clear();apply();veil.remove();editMenu()};
+  const ok=make("button","Tamam","ok");ok.onclick=()=>veil.remove();
+  const names=["Patron geldi", "Zamanlı kapat", "Karanlık mod", "Ekranı kapat", "Ekran görüntüsü", "RAM temizle", "Fan MAX"];
+  card.append(make("strong","Göster veya gizle"),
+    ...group("Menü",NAV.slice(1).map(([id,,label])=>[id.slice(1),label])),
+    ...group("Hızlı işlemler",QUICK.map((key,i)=>[key,names[i]])),all,ok);
+  veil.append(card);document.body.append(veil)
 }
 function buttons(name){
   list.forEach((b,i)=>{
