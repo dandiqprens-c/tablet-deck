@@ -247,10 +247,14 @@ if(code)history.replaceState(null,"","/");
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let pin=code||store("pin")||prompt("Bilgisayarda görünen PIN:"),list=[],page="\u0001home",sub="Genel";
 const $=id=>document.getElementById(id);
+// a wrong PIN stops all requests, so a stale tab cannot lock this device out
+let halted="";
+window.onhashchange=()=>location.reload();
 async function api(path,post){
+  if(halted){fail(halted);throw halted}
   const r=await fetch(path,{method:post?"POST":"GET",headers:{"X-Pin":pin}});
-  if(r.status==403){try{delete localStorage.pin}catch(e){}throw "PIN yanlış, sayfayı yenile."}
-  if(r.status==429)throw "Çok fazla yanlış PIN denendi. 1 dakika bekleyip sayfayı yenile."
+  if(r.status==403){try{delete localStorage.pin}catch(e){}halted="PIN yanlış, sayfayı yenile.";fail(halted);throw halted}
+  if(r.status==429){if(!halted){halted="Çok fazla yanlış PIN denendi. 1 dakika bekleyip sayfayı yenile.";setTimeout(()=>{if(halted=="Çok fazla yanlış PIN denendi. 1 dakika bekleyip sayfayı yenile.")halted=""},61000)}throw halted}
   if(!r.ok)throw "Hata (sürüm 4): "+((await r.json()).error||r.status);
   return r.json()
 }
@@ -510,6 +514,7 @@ document.querySelectorAll("#sheet button").forEach(e=>e.onclick=()=>{
 let kq=Promise.resolve();
 function kpost(path,body){
   kq=kq.then(async()=>{
+    if(halted)throw halted;
     const r=await fetch(path,{method:"POST",headers:{"X-Pin":pin},body});
     if(!r.ok)throw "Yazılamadı ("+r.status+")";
     fail("")

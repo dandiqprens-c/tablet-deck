@@ -247,10 +247,14 @@ if(code)history.replaceState(null,"","/");
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let pin=code||store("pin")||prompt("PIN shown on the PC:"),list=[],page="\u0001home",sub="General";
 const $=id=>document.getElementById(id);
+// a wrong PIN stops all requests, so a stale tab cannot lock this device out
+let halted="";
+window.onhashchange=()=>location.reload();
 async function api(path,post){
+  if(halted){fail(halted);throw halted}
   const r=await fetch(path,{method:post?"POST":"GET",headers:{"X-Pin":pin}});
-  if(r.status==403){try{delete localStorage.pin}catch(e){}throw "Wrong PIN, reload the page."}
-  if(r.status==429)throw "Too many wrong PINs. Wait 1 minute and reload."
+  if(r.status==403){try{delete localStorage.pin}catch(e){}halted="Wrong PIN, reload the page.";fail(halted);throw halted}
+  if(r.status==429){if(!halted){halted="Too many wrong PINs. Wait 1 minute and reload.";setTimeout(()=>{if(halted=="Too many wrong PINs. Wait 1 minute and reload.")halted=""},61000)}throw halted}
   if(!r.ok)throw "Error: "+((await r.json()).error||r.status);
   return r.json()
 }
@@ -510,6 +514,7 @@ document.querySelectorAll("#sheet button").forEach(e=>e.onclick=()=>{
 let kq=Promise.resolve();
 function kpost(path,body){
   kq=kq.then(async()=>{
+    if(halted)throw halted;
     const r=await fetch(path,{method:"POST",headers:{"X-Pin":pin},body});
     if(!r.ok)throw "Could not type ("+r.status+")";
     fail("")
