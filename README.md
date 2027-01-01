@@ -18,7 +18,7 @@ To check that your download is the original, run this in PowerShell from the dow
 Get-FileHash .\TabletDeck-EN.exe -Algorithm SHA256
 ```
 
-SHA-256 for v1.0.0: `a2ab78c6b4306a9cfafff8b2448a20aa7af2419153f1a537a1fc7ccdc8c0377f`
+SHA-256 for v1.1.0: `94871f079e3d148d2a946b6e989b8a69591f597b63efa56bfb70c3029edd06e0`
 
 Prefer not to run an unsigned `.exe`? Read the code and [run it from source](#getting-started).
 
