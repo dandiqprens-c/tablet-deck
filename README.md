@@ -6,6 +6,12 @@ Turn a spare tablet into a touch control panel for your Windows PC. A small app 
 
 ![Home screen](screenshots/home.png)
 
+## Download
+
+**[Download TabletDeck-EN.exe](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-EN.exe)** and double-click it. No Python needed.
+
+The app is not code-signed, so Windows may show a "Windows protected your PC" warning. Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/issues), and do not share screenshots that show your PIN, QR code or IP address.
+
 ## Features
 
 - **Shortcut buttons:** launch apps and websites, send key combinations, type text, run multi-step actions

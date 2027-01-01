@@ -6,6 +6,12 @@ Eski ya da boşta duran tabletini bilgisayarın için dokunmatik bir kumanda pan
 
 ![Ana ekran](tr/gorseller/ana.png)
 
+## İndir
+
+**[TabletDeck-TR.exe dosyasını indir](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-TR.exe)** ve çift tıkla. Python gerekmez.
+
+Uygulama imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı gösterebilir. Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sayfasına yaz; PIN, QR kod veya IP adresi görünen ekran görüntüsü paylaşma.
+
 ## Neler yapıyor?
 
 - **Kısayol düğmeleri:** uygulama, web sitesi, tuş kombinasyonu, hazır metin ve çoklu işlem
