@@ -50,7 +50,7 @@ Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/is
 
 ## Requirements
 
-- A Windows PC with Python 3
+- A Windows PC (Python 3 is needed only if you run from source, not for the `.exe`)
 - A tablet or phone with a web browser, on the same home network
 
 ## Getting started

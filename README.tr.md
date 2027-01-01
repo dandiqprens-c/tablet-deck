@@ -50,7 +50,7 @@ Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sa
 
 ## Gereksinimler
 
-- Windows bilgisayar ve Python 3
+- Windows bilgisayar (Python 3 yalnızca kaynak koddan çalıştıracaksan gerekir, `.exe` için gerekmez)
 - Aynı ev ağında, tarayıcısı olan bir tablet veya telefon
 
 ## Kurulum
