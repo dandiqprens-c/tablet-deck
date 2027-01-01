@@ -29,6 +29,7 @@ Sorun yaşarsan [Issues](https://github.com/dandiqprens-c/tablet-deck/issues) sa
 - **Kısayol düğmeleri:** uygulama, web sitesi, tuş kombinasyonu, hazır metin ve çoklu işlem
 - **Ses:** ana ses, ses çıkışı seçimi, uygulama bazında ses, mikrofon aç/kapat
 - **Ekranlar (v1.2.0 ile):** bağlı ekranları görme ve Windows'taki Win+P menüsü gibi mod değiştirme: sadece bilgisayar ekranı, yinele, uzat, sadece ikinci ekran
+- **Bağlantı uyarısı (v1.2.1 ile):** bilgisayar uyursa veya ağdan koparsa son güncelleme saatini gösteren bir şerit çıkar, düğmeler bağlantı gelene kadar kapanır
 - **Fare ve klavye:** tabletten touchpad ve yazı yazma
 - **Dosya aktarımı:** tabletten bilgisayara, bilgisayardan tablete
 - **Sistem bilgisi:** işlemci, ekran kartı, RAM, disk, ağ

@@ -29,6 +29,7 @@ Found a problem? Open an [issue](https://github.com/dandiqprens-c/tablet-deck/is
 - **Shortcut buttons:** launch apps and websites, send key combinations, type text, run multi-step actions
 - **Sound:** master volume, output device switching, per-app volume, microphone on/off
 - **Screens (from v1.2.0):** list connected displays and switch like Windows' Win+P menu: PC screen only, duplicate, extend, second screen only
+- **Disconnected warning (from v1.2.1):** if the PC goes to sleep or drops off the network, a banner shows the last update time and the buttons are disabled until it is back
 - **Mouse and keyboard:** use the tablet as a touchpad and type on your PC
 - **File transfer:** tablet to PC and PC to tablet
 - **System monitor:** CPU, GPU, RAM, disks, network

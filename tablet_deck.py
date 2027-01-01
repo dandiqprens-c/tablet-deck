@@ -69,6 +69,9 @@ header{display:flex;align-items:center;gap:16px;color:var(--dim);height:28px;fle
 #host{margin-left:auto;font-weight:600}#host::before{content:"";display:inline-block;width:10px;height:10px;border-radius:5px;background:var(--on);margin-right:8px}
 #host.off::before{background:var(--danger)}
 #body{flex:1;min-height:0;display:flex;gap:12px}
+#offline{position:sticky;top:0;z-index:5;flex:none;background:#8f1d22;color:#fff;border-radius:16px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;justify-content:space-between}
+#offline strong{font-size:16px}
+.stale #body{opacity:.35;filter:grayscale(1);pointer-events:none}
 nav,#quick,main,aside{min-height:0;overflow-y:auto}
 nav,#quick,.card{background:var(--panel);border-radius:24px}
 nav{width:80px;flex:none;display:flex;flex-direction:column;gap:6px;padding:8px}
@@ -193,6 +196,7 @@ main,aside{flex:1 0 100%;width:auto}.duo{grid-template-columns:1fr}}
 </style>
 <div id="app">
 <header><span id="clock">–</span><span id="date"></span><span id="wshort"></span><span id="host">connecting</span></header>
+<div id="offline" class="hide" role="alert"><strong>Disconnected. The PC may be asleep or off.</strong><span id="since"></span></div>
 <div id="body">
 <nav id="nav"></nav>
 <section id="quick"></section>
@@ -262,12 +266,46 @@ const $=id=>document.getElementById(id);
 // a wrong PIN stops all requests, so a stale tab cannot lock this device out
 let halted="";
 window.onhashchange=()=>location.reload();
+// Nothing heard from the PC for 6 seconds: say so, disable everything and drop waiting
+// requests, so that a tap made now cannot run later when the PC wakes up.
+const SILENCE=6000,LOST="Connection lost",waiting=new Set();
+let heard=Date.now(),fresh=0,offline=false,tick=Date.now();
+async function request(path,options={}){
+  if(offline&&path!="/state")throw LOST;
+  const stop=new AbortController();waiting.add(stop);
+  const limit=path=="/state"&&setTimeout(()=>stop.abort(),SILENCE);
+  try{
+    const r=await fetch(path,{...options,headers:{"X-Pin":pin},signal:stop.signal});
+    const body=await r.text();heard=Date.now();
+    return {ok:r.ok,status:r.status,json:()=>JSON.parse(body)}
+  }catch(e){throw LOST}
+  finally{clearTimeout(limit);waiting.delete(stop)}
+}
+function connection(lost){
+  if(lost==offline)return;
+  offline=lost;
+  $("app").classList.toggle("stale",lost);$("body").inert=lost;$("offline").classList.toggle("hide",!lost);
+  if(lost){
+    $("since").textContent=fresh?"Last updated: "+new Date(fresh).toLocaleTimeString("en-GB"):"";
+    $("host").textContent="no connection";$("host").classList.add("off");
+    $("sheet").classList.add("hide");fail("");
+    waiting.forEach(x=>x.abort());
+    document.querySelectorAll("#clicks button").forEach(e=>letGo(e.dataset.b,e))
+  }else{fail("");weather();gearList()}
+}
+function watch(){
+  const now=Date.now();
+  // the tablet itself was asleep: give the PC time to answer first
+  if(now-tick>3000&&!offline)heard=now;
+  tick=now;
+  if(!halted&&now-heard>SILENCE)connection(true)
+}
 async function api(path,post){
   if(halted){fail(halted);throw halted}
-  const r=await fetch(path,{method:post?"POST":"GET",headers:{"X-Pin":pin}});
+  const r=await request(path,{method:post?"POST":"GET"});
   if(r.status==403){try{delete localStorage.pin}catch(e){}halted="Wrong PIN, reload the page.";fail(halted);throw halted}
   if(r.status==429){if(!halted){halted="Too many wrong PINs. Wait 1 minute and reload.";setTimeout(()=>{if(halted=="Too many wrong PINs. Wait 1 minute and reload.")halted=""},61000)}throw halted}
-  if(!r.ok)throw "Error: "+((await r.json()).error||r.status);
+  if(!r.ok)throw "Error: "+(r.json().error||r.status);
   return r.json()
 }
 const fail=x=>$("msg").textContent=x;
@@ -536,6 +574,7 @@ function follow(game){
 }
 function state(){
   api("/state").then(x=>{
+    fresh=Date.now();connection(false);
     $("host").textContent=(x.host||"PC")+" connected";$("host").classList.remove("off");
     follow(x.game||0);record(x);
     flags={boss:x.boss,later:x.later,dark:x.dark,left:x.left};quick();
@@ -548,6 +587,7 @@ function state(){
     $("lineCpu").setAttribute("points",points(history_.cpu,100));$("lineGpu").setAttribute("points",points(history_.gpu,100));
     if(!dragging&&x.volume!=null)showVolume(x.volume)
   }).catch(()=>{$("host").textContent="no connection";$("host").classList.add("off")});
+  if(offline)return;
   appVolumes();devices()
 }
 // ---- G HUB devices ----
@@ -572,7 +612,7 @@ let kq=Promise.resolve();
 function kpost(path,body){
   kq=kq.then(async()=>{
     if(halted)throw halted;
-    const r=await fetch(path,{method:"POST",headers:{"X-Pin":pin},body});
+    const r=await request(path,{method:"POST",body});
     if(!r.ok)throw "Could not type ("+r.status+")";
     fail("")
   }).catch(x=>fail(String(x)));
@@ -678,7 +718,7 @@ function upload(file){
   queue=queue.then(()=>new Promise(done=>{
     const x=new XMLHttpRequest(),failed=text=>{note.textContent=text;fill.className="full";done()};
     x.open("POST","/upload?name="+encodeURIComponent(file.name));x.setRequestHeader("X-Pin",pin);
-    x.upload.onprogress=e=>{const p=Math.round(e.loaded/e.total*100);fill.style.width=p+"%";note.textContent=p+"%"};
+    x.upload.onprogress=e=>{heard=Date.now();const p=Math.round(e.loaded/e.total*100);fill.style.width=p+"%";note.textContent=p+"%"};
     x.onload=()=>{
       if(x.status!=200){let why=x.status;try{why=JSON.parse(x.responseText).error||why}catch(e){}return failed("upload failed: "+why)}
       fill.style.width="100%";note.textContent="sent ✓";buzz();done()};
@@ -705,7 +745,7 @@ $("mic").onclick=()=>send("/mute?target=mic");
 document.querySelectorAll("[data-act]").forEach(e=>e.onclick=()=>send("/action?name="+e.dataset.act));
 clock();setInterval(clock,5000);quick();
 api("/buttons").then(x=>{store("pin",pin);list=x;draw();state();weather();
-  setInterval(state,2000);setInterval(weather,600000);gearList();setInterval(gearList,30000)}).catch(fail);
+  setInterval(state,2000);heard=tick=Date.now();setInterval(watch,1000);setInterval(weather,600000);gearList();setInterval(gearList,30000)}).catch(fail);
 </script></html>"""
 
 def endpoint(microphone=False):
