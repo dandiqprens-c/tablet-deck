@@ -48,6 +48,12 @@ Uygulamanın gösterdiği QR kodu tabletle okut ya da adresi tarayıcıya yaz. W
 - Düğmeler bilgisayardaki uygulamadan eklenip düzenlenir.
 - Hava durumu şehri için uygulamanın yanına, içinde şehir adı yazan bir `sehir.txt` koy (varsayılan: İstanbul).
 
+## İsteğe bağlı özellikler
+
+- **Logitech G HUB pil durumu:** G HUB açıkken çalışır; kapalıysa ya da yüklü değilse bu alan gizlenir. Başka marka cihazların pili gösterilmez.
+- **HP OMEN modları:** yalnızca OMEN Gaming Hub kurulu bilgisayarlarda çalışır. Diğer bilgisayarlarda OMEN menüsü ve "Fan MAX" düğmesi görünür ama işe yaramaz.
+- **Alternatif:** ASUS Armoury Crate, Lenovo Vantage veya MSI Center gibi uygulamaları açmak için **Program aç** türünde bir düğme ekleyebilirsin. Bu yalnızca uygulamayı açar, modu kendisi değiştirmez.
+
 ## Güvenlik
 
 Tablet Deck bilgisayarını uzaktan kontrol eder; fare, klavye, dosya aktarımı ve kapatma dahil.

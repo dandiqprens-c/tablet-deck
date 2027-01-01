@@ -47,6 +47,12 @@ The root folder holds the English app. A Turkish edition is in [`tr/`](tr).
 - Add and edit buttons in the desktop app.
 - To set the weather city, put a `city.txt` file with the city name next to the app (default: London).
 
+## Optional features
+
+- **Logitech G HUB battery levels:** works while G HUB is running; the area is hidden if G HUB is closed or not installed. Battery levels of other brands are not shown.
+- **HP OMEN modes:** works only with OMEN Gaming Hub. On other PCs the OMEN menu and the "Fan MAX" button are visible but do nothing useful.
+- **Alternative:** add an **Open program** button to launch apps such as ASUS Armoury Crate, Lenovo Vantage or MSI Center. It only opens the app and does not change modes.
+
 ## Security
 
 Tablet Deck gives remote control of your PC, including mouse, keyboard, file transfer and shutdown.
