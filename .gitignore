@@ -1,0 +1,14 @@
+buttons.json
+pin.txt
+city.txt
+omen_dump.txt
+Inbox/
+Outbox/
+build/
+dist/
+__pycache__/
+*.exe
+*.spec
+sehir.txt
+Gelenler/
+Gidenler/

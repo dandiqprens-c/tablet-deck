@@ -1,0 +1,67 @@
+# Tablet Deck
+
+[English](README.md) | **Türkçe**
+
+Eski ya da boşta duran tabletini bilgisayarın için dokunmatik bir kumanda paneline çevir. Bilgisayarda küçük bir Windows uygulaması çalışır, tablette sadece tarayıcı açarsın.
+
+![Ana ekran](tr/gorseller/ana.png)
+
+## Neler yapıyor?
+
+- **Kısayol düğmeleri:** uygulama, web sitesi, tuş kombinasyonu, hazır metin ve çoklu işlem
+- **Ses:** ana ses, ses çıkışı seçimi, uygulama bazında ses, mikrofon aç/kapat
+- **Fare ve klavye:** tabletten touchpad ve yazı yazma
+- **Dosya aktarımı:** tabletten bilgisayara, bilgisayardan tablete
+- **Sistem bilgisi:** işlemci, ekran kartı, RAM, disk, ağ
+- **Hızlı işlemler:** "patron geldi", zamanlı kapatma, karanlık mod, ekran kapatma, ekran görüntüsü, RAM temizleme
+- **Ekstralar:** hava durumu, Steam oyunları, açık pencereler, Logitech G HUB pil durumu, HP OMEN performans ve fan modu
+
+| Fare | Sistem |
+|---|---|
+| ![Fare](tr/gorseller/fare.png) | ![Sistem](tr/gorseller/sistem.png) |
+
+| Düğmeler | Gönder |
+|---|---|
+| ![Düğmeler](tr/gorseller/dugmeler.png) | ![Gönder](tr/gorseller/gonder.png) |
+
+## Gereksinimler
+
+- Windows bilgisayar ve Python 3
+- Aynı ev ağında, tarayıcısı olan bir tablet veya telefon
+
+## Kurulum
+
+Türkçe sürüm `tr` klasöründedir:
+
+```
+cd tr
+py -m pip install -r requirements.txt
+py deck_modern.pyw
+```
+
+Tek dosyalık `.exe` istersen `tr\derle.bat` dosyasına çift tıkla; sonuç `tr\dist` klasörüne çıkar.
+
+Uygulamanın gösterdiği QR kodu tabletle okut ya da adresi tarayıcıya yaz. Windows güvenlik duvarı sorarsa yalnızca **özel ağ** için izin ver.
+
+## Ayarlar
+
+- Düğmeler bilgisayardaki uygulamadan eklenip düzenlenir.
+- Hava durumu şehri için uygulamanın yanına, içinde şehir adı yazan bir `sehir.txt` koy (varsayılan: İstanbul).
+
+## Güvenlik
+
+Tablet Deck bilgisayarını uzaktan kontrol eder; fare, klavye, dosya aktarımı ve kapatma dahil.
+
+- Yalnızca **güvendiğin ev ağında** kullan.
+- Bağlantı PIN ile korunur ve art arda yanlış denemeler engellenir, ama trafik **şifresizdir** (HTTP).
+- Modemden port yönlendirme yapma, internete açma.
+- PIN'ini ve QR kodunu paylaşma.
+
+## Bilinen sınırlar
+
+- G HUB pil bilgisi, Logitech'in belgelemediği bir yerel bağlantıdan okunur; G HUB güncellemesiyle çalışmayabilir.
+- OMEN özelliği yalnızca HP OMEN Gaming Hub kurulu bilgisayarlarda çalışır.
+
+## Lisans
+
+[MIT](LICENSE)

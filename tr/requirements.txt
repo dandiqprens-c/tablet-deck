@@ -1,0 +1,9 @@
+pyautogui
+pycaw
+comtypes
+psutil
+uiautomation
+customtkinter
+pystray
+pillow
+qrcode

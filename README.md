@@ -1,0 +1,66 @@
+# Tablet Deck
+
+**English** | [Türkçe](README.tr.md)
+
+Turn a spare tablet into a touch control panel for your Windows PC. A small app runs on the computer; on the tablet you only need a web browser.
+
+![Home screen](screenshots/home.png)
+
+## Features
+
+- **Shortcut buttons:** launch apps and websites, send key combinations, type text, run multi-step actions
+- **Sound:** master volume, output device switching, per-app volume, microphone on/off
+- **Mouse and keyboard:** use the tablet as a touchpad and type on your PC
+- **File transfer:** tablet to PC and PC to tablet
+- **System monitor:** CPU, GPU, RAM, disks, network
+- **Quick actions:** boss key, shutdown timer, dark mode, screen off, screenshot, free RAM
+- **Extras:** weather, Steam games, open windows, Logitech G HUB battery levels, HP OMEN performance and fan modes
+
+| Mouse | System |
+|---|---|
+| ![Mouse](screenshots/mouse.png) | ![System](screenshots/system.png) |
+
+| Buttons | Files |
+|---|---|
+| ![Buttons](screenshots/buttons.png) | ![Files](screenshots/files.png) |
+
+## Requirements
+
+- A Windows PC with Python 3
+- A tablet or phone with a web browser, on the same home network
+
+## Getting started
+
+```
+py -m pip install -r requirements.txt
+py deck_modern.pyw
+```
+
+Prefer a single `.exe`? Double-click `build.bat`; the result is in the `dist` folder.
+
+Scan the QR code shown by the app with your tablet, or type the address into its browser. If Windows Firewall asks, allow access on **private networks** only.
+
+The root folder holds the English app. A Turkish edition is in [`tr/`](tr).
+
+## Settings
+
+- Add and edit buttons in the desktop app.
+- To set the weather city, put a `city.txt` file with the city name next to the app (default: London).
+
+## Security
+
+Tablet Deck gives remote control of your PC, including mouse, keyboard, file transfer and shutdown.
+
+- Use it **only on a home network you trust**.
+- Access is protected by a PIN and repeated wrong attempts are blocked, but traffic is **not encrypted** (HTTP).
+- Do not forward the port on your router or expose it to the internet.
+- Do not share your PIN or QR code.
+
+## Known limitations
+
+- G HUB battery levels are read from a local connection that Logitech does not document, so a G HUB update may break it.
+- The OMEN feature works only on PCs with HP OMEN Gaming Hub.
+
+## License
+
+[MIT](LICENSE)
