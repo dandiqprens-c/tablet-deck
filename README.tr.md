@@ -6,6 +6,10 @@ Eski ya da boşta duran tabletini bilgisayarın için dokunmatik bir kumanda pan
 
 ![Ana ekran](tr/gorseller/ana.png)
 
+**▶ Videolu anlatım:** kurulum ve tüm özellikler 6 dakikada.
+
+[![Tanıtım videosunu YouTube'da izle](screenshots/video.png)](https://youtu.be/RoGUBXAVtbE)
+
 ## İndir
 
 **[TabletDeck-TR.exe dosyasını indir](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-TR.exe)** ve çift tıkla. Python gerekmez.

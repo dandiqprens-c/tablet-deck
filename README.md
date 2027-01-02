@@ -6,6 +6,10 @@ Turn a spare tablet into a touch control panel for your Windows PC. A small app 
 
 ![Home screen](screenshots/home.png)
 
+**▶ Video tour:** setup and all features in 6 minutes (in Turkish).
+
+[![Watch the video tour on YouTube](screenshots/video.png)](https://youtu.be/RoGUBXAVtbE)
+
 ## Download
 
 **[Download TabletDeck-EN.exe](https://github.com/dandiqprens-c/tablet-deck/releases/latest/download/TabletDeck-EN.exe)** and double-click it. No Python needed.
